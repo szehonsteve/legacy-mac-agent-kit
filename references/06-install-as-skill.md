@@ -102,6 +102,26 @@ cd <skills-dir>/legacy-mac-agent-kit && git pull
 rm -rf <skills-dir>/legacy-mac-agent-kit
 ```
 
+## 各平台实际支持情况（2026-12-13 本机实测）
+
+| 平台 | 标准 skill 目录 | 本机安装状态 |
+|---|---|---|
+| WorkBuddy | `~/.workbuddy-ai/skills/` | ✅ 已装并验证识别 |
+| WorkBuddy（备用目录） | `~/.workbuddy/skills/` | ✅ 已装 |
+| Codex | `~/.codex/skills/` | ✅ 已装 |
+| Claude Code | `~/.claude/skills/` | 目录存在，按上表安装即可 |
+| Hermes | `~/.hermes/skills/` | ✅ 已装 |
+| Qoder | `~/.qoder/skills/` | ✅ 已装 |
+| OpenCode | `~/.config/opencode/skills/` | ✅ 已装 |
+| DSH (DeepSeek Harness) | 无标准 skill 目录 | ⚠️ Cordis 插件体系，不读独立 SKILL.md，安装无效 |
+| CodexHost | 有 skill-duck 扩展 | ⚠️ 通过扩展管理，不是标准目录 |
+| QwenWork | 应用内有 qwapps skills | ⚠️ 属应用内部资源目录，不建议塞入 |
+| PenguinHarness | 无 skill 目录 | ⚠️ 无 SKILL.md 加载机制 |
+| Marvis / Doubao | 无 | ❌ 是应用，不是 coding agent，无 skill 概念 |
+
+**"无标准目录"的平台怎么办**：它们仍可通过 MCP 接入 CrossDesk 获得远控能力（见 `02-remote-control-setup.md`），
+或直接读取本仓库的 references 文档作为知识来源。把 SKILL.md 硬塞进非标准目录不会产生效果。
+
 ## 常见问题
 
 **装了但模型没触发**：新开会话。大部分平台在会话启动时扫描 skills 目录，运行中不会热加载。

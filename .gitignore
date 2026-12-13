@@ -1,0 +1,8 @@
+*.pkg
+*.dmg
+*.app/
+.env
+*.env
+*-credentials*
+*-secrets*
+.DS_Store

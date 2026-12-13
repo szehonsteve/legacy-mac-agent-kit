@@ -39,6 +39,30 @@
 
 ---
 
+## 作为 Agent Skill 使用（跨平台）
+
+这个仓库本身就是一个 Agent Skill。`SKILL.md` 用通用 frontmatter 格式，
+WorkBuddy / Claude Code / Codex / OpenCode / Hermes / Qoder 都能直接加载。
+
+一条命令安装到任意平台：
+
+```bash
+# WorkBuddy
+git clone https://github.com/szehonsteve/legacy-mac-agent-kit.git ~/.workbuddy-ai/skills/legacy-mac-agent-kit
+
+# Claude Code
+git clone https://github.com/szehonsteve/legacy-mac-agent-kit.git ~/.claude/skills/legacy-mac-agent-kit
+
+# Codex
+git clone https://github.com/szehonsteve/legacy-mac-agent-kit.git ~/.codex/skills/legacy-mac-agent-kit
+```
+
+装完**新开一个会话**，用触发词（"老 Mac 升级"、"OCLP"、"白屏"、"CrossDesk 部署"）即可唤起。
+七个平台的完整路径表、验证方法、更新/卸载、以及 skill 与 MCP 的分工，见
+[`references/06-install-as-skill.md`](references/06-install-as-skill.md)。
+
+> 区分一下：本 skill 给 agent **知识**（怎么做、有哪些坑）；CrossDesk MCP 给 agent **能力**（真的截图、点击、传文件）。两个独立装。
+
 ## 快速开始
 
 ### 前置条件
@@ -78,7 +102,8 @@ legacy-mac-agent-kit/
 │   ├── 02-remote-control-setup.md ← CrossDesk 双端部署 + MCP 授权
 │   ├── 03-three-channel-backup.md ← 三通道备份架构与故障切换
 │   ├── 04-troubleshooting.md      ← 故障速查表（按症状索引）
-│   └── 05-pitfalls.md             ← 我们踩过的所有坑（血泪清单）
+│   ├── 05-pitfalls.md             ← 我们踩过的所有坑（血泪清单）
+│   └── 06-install-as-skill.md     ← 装到各平台的完整步骤（WorkBuddy/Claude/Codex/...）
 └── scripts/
     ├── check-model.sh             ← 检查机型与 OCLP 支持状态
     ├── verify-installer.sh        ← 校验安装器完整性（签名 + 文件大小）
